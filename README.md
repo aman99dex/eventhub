@@ -70,6 +70,26 @@ Every request is logged to the terminal by `events/middleware.py`, for example `
 { "non_field_errors": ["Only 1 seat(s) available."] }
 ```
 
+## Screenshots
+
+Taken in DRF's browsable API (open `http://127.0.0.1:8000/api/` in a browser) against an event with 3 seats.
+
+**Successful reservation: 201 Created** (2 of 3 seats)
+
+![201 Created](screenshots/1-reservation-201.png)
+
+**Overbooking: 400 Bad Request** (asking for 2 when 1 is left)
+
+![400 Bad Request](screenshots/2-overbooking-400.png)
+
+**Cancellation: 200 OK**, status is now `cancelled`
+
+![Cancelled](screenshots/3-cancel-200.png)
+
+**Seats restored**: the event is back to 3 available seats
+
+![Seats restored](screenshots/4-seats-restored.png)
+
 ## Design decisions
 
 **1. Seats are taken with one conditional database update, inside `transaction.atomic()`.**
