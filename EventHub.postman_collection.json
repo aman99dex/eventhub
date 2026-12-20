@@ -1,0 +1,42 @@
+{
+  "info": {
+    "name": "EventHub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "base", "value": "http://127.0.0.1:8000/api" }],
+  "item": [
+    {
+      "name": "1. Create event",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/events/",
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"PyCon India 2025\",\n  \"venue\": \"NIMHANS Convention Centre, Bangalore\",\n  \"date\": \"2025-09-20\",\n  \"total_seats\": 3,\n  \"available_seats\": 3,\n  \"status\": \"upcoming\"\n}" }
+      }
+    },
+    { "name": "2. List events", "request": { "method": "GET", "url": "{{base}}/events/" } },
+    { "name": "3. Filter events by status", "request": { "method": "GET", "url": "{{base}}/events/?status=upcoming" } },
+    { "name": "4. Filter events by venue", "request": { "method": "GET", "url": "{{base}}/events/?venue=bangalore" } },
+    {
+      "name": "5. Reserve 2 seats (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/reservations/",
+        "body": { "mode": "raw", "raw": "{\n  \"event\": 1,\n  \"attendee_name\": \"Priya Sharma\",\n  \"attendee_email\": \"priya@example.com\",\n  \"seats_reserved\": 2\n}" }
+      }
+    },
+    {
+      "name": "6. Overbook 2 seats (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/reservations/",
+        "body": { "mode": "raw", "raw": "{\n  \"event\": 1,\n  \"attendee_name\": \"Rahul Verma\",\n  \"attendee_email\": \"rahul@example.com\",\n  \"seats_reserved\": 2\n}" }
+      }
+    },
+    { "name": "7. Cancel reservation 1", "request": { "method": "POST", "url": "{{base}}/reservations/1/cancel/" } },
+    { "name": "8. Filter reservations by event_id", "request": { "method": "GET", "url": "{{base}}/reservations/?event_id=1" } },
+    { "name": "9. Event after cancel (seats restored)", "request": { "method": "GET", "url": "{{base}}/events/1/" } }
+  ]
+}
